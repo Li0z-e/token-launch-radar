@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark">◉</span> Token Radar <span class="ver" id="modelVer"></span></div>
+    <p class="tag">Which pre-token protocol is worth farming next — and what to do about it.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel" id="modelPanel" aria-label="How the value is worked out"></section>
+  <section class="panel" id="coverPanel" aria-label="Coverage"></section>
+  <section class="controls" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <select id="scope" aria-label="Scope">
+      <option value="all">All ranked rows</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Early (below the floor) only</option>
+    </select>
+    <button id="viewToggle" type="button">Show live tokens</button>
+  </section>
+  <section id="detail" class="detail" hidden></section>
+  <section class="panel tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="tvl_usd">TVL</th>
+        <th data-sort="change_7d">7d</th><th data-sort="age_days">Age</th><th data-sort="launch_value_usd">Launch value</th>
+        <th data-sort="odds">Token rate</th><th data-sort="implied_value_usd">Implied value</th><th data-sort="farm_cost_usd">Farm cost</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="count" id="count"></p>
+  </section>
+  <section class="panel" id="livePanel" hidden aria-label="Live tokens"></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
